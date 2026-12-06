@@ -9,6 +9,7 @@ input("")
 # El usuario guardará su nombre y se le explicarán las reglas del juego
 usuario = input("Ingresa tu nombre: ").title()
 # También normalicé la el nombre del usuario
+print("_"*60)
 print()
 print("Hola", usuario, "te explico las reglas del juego")
 print()
@@ -36,6 +37,8 @@ while True:
     marcador_computadora = 0
 
     for ronda in range(1, 4):
+        print()
+        print("_" * 60)
         print()
         print ("RONDA", ronda, "DE 3")
         print("Elije tu opción: Piedra, Papel o Tijera")
@@ -65,7 +68,8 @@ while True:
             marcador_computadora += 1
     
     print()
-    print("_" * 30)
+    print("_" * 60)
+    print()
     print("PUNTAJE FINAL:")
     print(usuario,"=", marcador_jugador)
     print("Computadora", "=", marcador_computadora)
@@ -82,12 +86,15 @@ while True:
     
     # Preguntra de salida
     print("==" * 30)
+    print()
     print("¿Quieres jugar otra partida?")
     print("1. Jugar")
     print("2. Salir")
-    cierre = input("Selecciona un numero")
-    
-    while cierre not in("1", "2"):
+    cierre = input("Selecciona un numero: ")
+    print()
+    print("==" * 30)
+
+    if cierre not in("1", "2"):
         print("Opcion invalida")
         print()
         print("1. Jugar")
