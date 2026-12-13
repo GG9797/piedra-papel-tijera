@@ -29,7 +29,23 @@ input("")
 opciones = ("Piedra", "Papel", "Tijera")
 gana = {"Piedra": "Tijera", "Tijera": "Papel", "Papel": "Piedra"}
 
-historial_usuario = []
+historial_usuarios = {}
+
+def registrar_usuarios(usuario):
+    if usuario not in historial_usuarios:
+        historial_usuarios[usuario] = {"Victorias":0, "Empates": 0, "Derrotas":0}
+
+registrar_usuarios(usuario)
+
+def registrar_resultados (usuario, resultado):
+    historial_usuarios [usuario][resultado] += 1
+
+def mostrar_historial():
+    for usuario in historial_usuarios:
+        print("HISTORIAL DE", usuario)
+        print("Victorias", historial_usuarios[usuario]["Victorias"])
+        print("Empates", historial_usuarios[usuario]["Empates"])
+        print("Derrotas", historial_usuarios[usuario]["Derrotas"])
 
 
 while True:
@@ -76,29 +92,45 @@ while True:
     print()
     if marcador_jugador > marcador_computadora:
         print("FELICIDADES GANASTE LA PARTIDA")
+        registrar_resultados(usuario, "Victorias")
+
     elif marcador_jugador == marcador_computadora:
         print("Has empatado")
+        registrar_resultados(usuario, "Empates")
+
     else:
-        print("Qué mal :()")
+        print("Qué mal :(")
         print("Has perdido")
+        registrar_resultados(usuario, "Derrotas")
 
     print()
     
     # Preguntra de salida
     print("==" * 30)
     print()
-    print("¿Quieres jugar otra partida?")
-    print("1. Jugar")
-    print("2. Salir")
-    cierre = input("Selecciona un numero: ")
-    print()
-    print("==" * 30)
 
-    if cierre not in("1", "2"):
-        print("Opcion invalida")
+    while True:
+        print("¿Qué deseas hacer?")
+        print("1. Jugar otra partida")
+        print("2. Mostrar resultados")
+        print("3 Cambiar de usuario")
+        print("4. Salir")
+        
+        cierre = input("Selecciona un numero: ")
         print()
-        print("1. Jugar")
-        print("2. Salir")
-        cierre = input("Escribe un numero: ")
-    if cierre == "2":
+        
+        if cierre == "1":
+            break
+        elif cierre == "2":
+            mostrar_historial()
+        elif cierre == "3":
+            usuario = input("Ingresa tu nombre: ").title()
+            registrar_usuarios(usuario)
+            break
+        elif cierre not in ("1" "2" "3" "4"):
+            print("Opcion invalida")
+            
+        elif cierre == "4":
+            break
+    if cierre == "4":
         break
